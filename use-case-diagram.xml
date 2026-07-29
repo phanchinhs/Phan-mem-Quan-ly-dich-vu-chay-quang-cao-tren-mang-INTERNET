@@ -1,0 +1,171 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- ACTOR -->
+    <mxCell id="actor" value="Nhân viên quản lý" vertex="1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;">
+      <mxGeometry x="35" y="360" width="90" height="130" as="geometry"/>
+    </mxCell>
+
+    <!-- SYSTEM BOUNDARY -->
+    <mxCell id="system" value="HỆ THỐNG QUẢN LÝ DỊCH VỤ ADS" vertex="1" parent="1" style="shape=rectangle;dashed=1;verticalLabelPosition=bottom;align=center;html=1;fontSize=15;fontStyle=1;fillColor=none;strokeColor=#333333;fontColor=#333333;rounded=1;">
+      <mxGeometry x="180" y="35" width="1170" height="760" as="geometry"/>
+    </mxCell>
+
+    <!-- ==================== GROUP 1: QUẢN LÝ KHÁCH HÀNG ==================== -->
+    <mxCell id="g1" value="1. Quản lý khách hàng" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f4f8;strokeColor=#0f766e;verticalLabelPosition=top;align=center;fontSize=13;fontStyle=1;container=1;collapsible=0;fontColor=#0f766e;">
+      <mxGeometry x="210" y="75" width="340" height="310" as="geometry"/>
+    </mxCell>
+    <mxCell id="g1_uc1" value="Xem danh sách khách hàng" vertex="1" parent="g1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="50" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g1_uc2" value="Thêm khách hàng mới" vertex="1" parent="g1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="115" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g1_uc3" value="Cập nhật thông tin khách hàng" vertex="1" parent="g1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="180" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g1_uc4" value="Xóa khách hàng" vertex="1" parent="g1" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="245" width="280" height="45" as="geometry"/>
+    </mxCell>
+
+    <!-- ==================== GROUP 2: QUẢN LÝ GÓI DỊCH VỤ ==================== -->
+    <mxCell id="g2" value="2. Quản lý gói dịch vụ" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f4f8;strokeColor=#0f766e;verticalLabelPosition=top;align=center;fontSize=13;fontStyle=1;container=1;collapsible=0;fontColor=#0f766e;">
+      <mxGeometry x="580" y="75" width="340" height="310" as="geometry"/>
+    </mxCell>
+    <mxCell id="g2_uc1" value="Xem danh sách gói dịch vụ" vertex="1" parent="g2" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="50" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g2_uc2" value="Thêm gói dịch vụ mới" vertex="1" parent="g2" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="115" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g2_uc3" value="Cập nhật thông tin gói DV" vertex="1" parent="g2" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="180" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g2_uc4" value="Xóa gói dịch vụ" vertex="1" parent="g2" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="245" width="280" height="45" as="geometry"/>
+    </mxCell>
+
+    <!-- ==================== GROUP 3: QUẢN LÝ HỢP ĐỒNG ==================== -->
+    <mxCell id="g3" value="3. Quản lý hợp đồng quảng cáo" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f4f8;strokeColor=#0f766e;verticalLabelPosition=top;align=center;fontSize=13;fontStyle=1;container=1;collapsible=0;fontColor=#0f766e;">
+      <mxGeometry x="210" y="425" width="340" height="310" as="geometry"/>
+    </mxCell>
+    <mxCell id="g3_uc1" value="Tạo hợp đồng mới" vertex="1" parent="g3" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="50" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g3_uc2" value="Xem danh sách hợp đồng" vertex="1" parent="g3" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="115" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g3_uc3" value="Cập nhật hiệu suất chiến dịch" vertex="1" parent="g3" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="180" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g3_uc4" value="Sửa / Hủy hợp đồng" vertex="1" parent="g3" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="245" width="280" height="45" as="geometry"/>
+    </mxCell>
+
+    <!-- ==================== GROUP 4: QUẢN LÝ TÀI CHÍNH ==================== -->
+    <mxCell id="g4" value="4. Quản lý tài chính &amp; Ví" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f4f8;strokeColor=#0f766e;verticalLabelPosition=top;align=center;fontSize=13;fontStyle=1;container=1;collapsible=0;fontColor=#0f766e;">
+      <mxGeometry x="580" y="425" width="340" height="310" as="geometry"/>
+    </mxCell>
+    <mxCell id="g4_uc1" value="Xem số dư &amp; lịch sử giao dịch" vertex="1" parent="g4" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="50" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g4_uc2" value="Nạp tiền vào ví" vertex="1" parent="g4" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="115" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g4_uc3" value="Quản lý thu hoạch (Earnings)" vertex="1" parent="g4" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="180" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g4_uc4" value="Rút thu hoạch" vertex="1" parent="g4" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="245" width="280" height="45" as="geometry"/>
+    </mxCell>
+
+    <!-- ==================== GROUP 5: BÁO CÁO & XUẤT EXCEL ==================== -->
+    <mxCell id="g5" value="5. Báo cáo &amp; Xuất Excel" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f4f8;strokeColor=#0f766e;verticalLabelPosition=top;align=center;fontSize=13;fontStyle=1;container=1;collapsible=0;fontColor=#0f766e;">
+      <mxGeometry x="950" y="75" width="340" height="310" as="geometry"/>
+    </mxCell>
+    <mxCell id="g5_uc1" value="Xuất báo cáo tháng (Excel)" vertex="1" parent="g5" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="50" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g5_uc2" value="Xem tổng quan khách hàng" vertex="1" parent="g5" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="115" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g5_uc3" value="Xem biểu đồ thống kê" vertex="1" parent="g5" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="180" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g5_uc4" value="Xem gợi ý từ hệ thống" vertex="1" parent="g5" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="245" width="280" height="45" as="geometry"/>
+    </mxCell>
+
+    <!-- ==================== GROUP 6: HỆ THỐNG ==================== -->
+    <mxCell id="g6" value="6. Hệ thống" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f4f8;strokeColor=#0f766e;verticalLabelPosition=top;align=center;fontSize=13;fontStyle=1;container=1;collapsible=0;fontColor=#0f766e;">
+      <mxGeometry x="950" y="425" width="340" height="250" as="geometry"/>
+    </mxCell>
+    <mxCell id="g6_uc1" value="Xem thông tin công ty" vertex="1" parent="g6" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="50" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g6_uc2" value="Cập nhật thông tin công ty" vertex="1" parent="g6" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="115" width="280" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="g6_uc3" value="Quản lý cài đặt chung" vertex="1" parent="g6" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffffff;strokeColor=#0f766e;fontColor=#333333;">
+      <mxGeometry x="30" y="180" width="280" height="45" as="geometry"/>
+    </mxCell>
+
+    <!-- ==================== EDGES (ACTOR -> GROUPS) ==================== -->
+    <!-- Actor -> G1 -->
+    <mxCell id="e1" style="html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;strokeColor=#0f766e;strokeWidth=1.5;rounded=1;" parent="1" source="actor" target="g1" edge="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="125" y="230"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Actor -> G2 -->
+    <mxCell id="e2" style="html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;strokeColor=#0f766e;strokeWidth=1.5;rounded=1;" parent="1" source="actor" target="g2" edge="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="125" y="230"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Actor -> G5 -->
+    <mxCell id="e5" style="html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;strokeColor=#0f766e;strokeWidth=1.5;rounded=1;" parent="1" source="actor" target="g5" edge="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="125" y="230"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Actor -> G3 -->
+    <mxCell id="e3" style="html=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;strokeColor=#0f766e;strokeWidth=1.5;rounded=1;" parent="1" source="actor" target="g3" edge="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="125" y="580"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Actor -> G4 -->
+    <mxCell id="e4" style="html=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;strokeColor=#0f766e;strokeWidth=1.5;rounded=1;" parent="1" source="actor" target="g4" edge="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="125" y="580"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Actor -> G6 -->
+    <mxCell id="e6" style="html=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;strokeColor=#0f766e;strokeWidth=1.5;rounded=1;" parent="1" source="actor" target="g6" edge="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="125" y="550"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+  </root>
+</mxGraphModel>

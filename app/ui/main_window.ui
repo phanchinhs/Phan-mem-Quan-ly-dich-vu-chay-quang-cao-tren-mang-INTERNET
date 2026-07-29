@@ -1,0 +1,1275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1540</width>
+    <height>920</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Phần mềm quản lý dịch vụ quảng cáo Internet</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayoutRoot">
+    <property name="spacing">
+     <number>14</number>
+    </property>
+    <property name="leftMargin">
+     <number>16</number>
+    </property>
+    <property name="topMargin">
+     <number>16</number>
+    </property>
+    <property name="rightMargin">
+     <number>16</number>
+    </property>
+    <property name="bottomMargin">
+     <number>16</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="headerFrame">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>88</height>
+       </size>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayoutHeader">
+       <property name="leftMargin">
+        <number>22</number>
+       </property>
+       <property name="topMargin">
+        <number>18</number>
+       </property>
+       <property name="rightMargin">
+        <number>22</number>
+       </property>
+       <property name="bottomMargin">
+        <number>18</number>
+       </property>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayoutTitle">
+         <item>
+          <widget class="QLabel" name="labelAppTitle">
+           <property name="text">
+            <string>Quản lý dịch vụ quảng cáo</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="labelAppSubtitle">
+           <property name="text">
+            <string>Quản lý khách hàng, chiến dịch, tài chính và báo cáo cho dịch vụ chạy quảng cáo trên Internet</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="horizontalSpacerHeader">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnRefreshAll">
+         <property name="minimumSize">
+          <size>
+           <width>120</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Làm mới dữ liệu</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnExportWorkbook">
+         <property name="minimumSize">
+          <size>
+           <width>150</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Xuất báo cáo Excel</string>
+         </property>
+        </widget>
+        </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabMain">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabDashboard">
+       <attribute name="title">
+        <string>Tổng quan</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutDashboard">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <item>
+         <layout class="QGridLayout" name="gridLayoutMetrics">
+          <property name="horizontalSpacing">
+           <number>12</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>12</number>
+          </property>
+          <item row="0" column="0">
+           <widget class="QFrame" name="cardCustomers">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayoutCardCustomers">
+             <item>
+              <widget class="QLabel" name="labelCustomersCaption">
+               <property name="text">
+                <string>Tổng khách hàng</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblTotalCustomers">
+               <property name="text">
+                <string>0</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QFrame" name="cardCampaigns">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayoutCardCampaigns">
+             <item>
+              <widget class="QLabel" name="labelCampaignsCaption">
+               <property name="text">
+                <string>Chiến dịch đang chạy</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblActiveCampaigns">
+               <property name="text">
+                <string>0</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QFrame" name="cardRevenue">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayoutCardRevenue">
+             <item>
+              <widget class="QLabel" name="labelRevenueCaption">
+               <property name="text">
+                <string>Doanh thu ghi nhận</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblRevenue">
+               <property name="text">
+                <string>0 VND</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QFrame" name="cardExpense">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayoutCardExpense">
+             <item>
+              <widget class="QLabel" name="labelExpenseCaption">
+               <property name="text">
+                <string>Chi phí vận hành</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblExpense">
+               <property name="text">
+                <string>0 VND</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="0" column="4">
+           <widget class="QFrame" name="cardProfit">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayoutCardProfit">
+             <item>
+              <widget class="QLabel" name="labelProfitCaption">
+               <property name="text">
+                <string>Lợi nhuận</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblProfit">
+               <property name="text">
+                <string>0 VND</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QSplitter" name="splitterDashboard">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <widget class="QGroupBox" name="groupRecentCampaigns">
+           <property name="title">
+           <string>Chiến dịch gần đây</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutRecentCampaigns">
+            <item>
+             <widget class="QTableWidget" name="tblRecentCampaigns"/>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QGroupBox" name="groupDashboardChart">
+           <property name="title">
+           <string>Doanh thu và chi phí 6 tháng</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutDashboardChart">
+            <item>
+             <widget class="QWidget" name="dashboardChartContainer" native="true"/>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabSystem">
+       <attribute name="title">
+        <string>Quản lý hệ thống</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayoutSystem">
+        <item>
+         <widget class="QSplitter" name="splitterSystem">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <widget class="QWidget" name="systemLeftPane">
+           <layout class="QVBoxLayout" name="verticalLayoutSystemLeft">
+            <item>
+             <widget class="QGroupBox" name="groupSystemInfo">
+              <property name="title">
+           <string>Thông tin doanh nghiệp</string>
+              </property>
+              <layout class="QFormLayout" name="formLayoutSystemInfo">
+               <item row="0" column="0">
+                <widget class="QLabel" name="labelCompanyName">
+                 <property name="text">
+             <string>Tên doanh nghiệp</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="txtCompanyName"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="labelCompanyEmail">
+                 <property name="text">
+                  <string>Email</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="txtCompanyEmail"/>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="labelCompanyPhone">
+                 <property name="text">
+             <string>Điện thoại</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLineEdit" name="txtCompanyPhone"/>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="labelCompanyAddress">
+                 <property name="text">
+             <string>Địa chỉ</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QLineEdit" name="txtCompanyAddress"/>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="labelTaxCode">
+                 <property name="text">
+             <string>Mã số thuế</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="QLineEdit" name="txtTaxCode"/>
+               </item>
+               <item row="5" column="1">
+                <widget class="QPushButton" name="btnSaveSettings">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>38</height>
+                  </size>
+                 </property>
+                 <property name="text">
+           <string>Lưu thông tin</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="groupSystemTools">
+              <property name="title">
+           <string>Công cụ hệ thống</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayoutSystemTools">
+               <item>
+                <widget class="QPushButton" name="btnBackupDatabase">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>38</height>
+                  </size>
+                 </property>
+                 <property name="text">
+           <string>Sao lưu cơ sở dữ liệu</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblDatabasePath">
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <property name="text">
+           <string>Dữ liệu được lưu tại tệp SQLite nội bộ.</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="verticalSpacerSystemTools">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QGroupBox" name="groupPackages">
+           <property name="title">
+           <string>Danh mục gói dịch vụ</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutPackages">
+            <item>
+             <layout class="QGridLayout" name="gridLayoutPackageForm">
+              <item row="0" column="0">
+               <widget class="QLabel" name="labelPackageName">
+                <property name="text">
+             <string>Tên gói</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="txtPackageName"/>
+              </item>
+              <item row="0" column="2">
+               <widget class="QLabel" name="labelPackagePlatform">
+                <property name="text">
+             <string>Nền tảng</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="3">
+               <widget class="QComboBox" name="cboPackagePlatform"/>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="labelPackagePrice">
+                <property name="text">
+             <string>Đơn giá (VNĐ)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QDoubleSpinBox" name="spnPackagePrice">
+                <property name="maximum">
+                 <double>9999999999.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QLabel" name="labelPackageDuration">
+                <property name="text">
+             <string>Số ngày</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="3">
+               <widget class="QSpinBox" name="spnPackageDuration">
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>365</number>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="labelPackageDescription">
+                <property name="text">
+             <string>Mô tả</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1" colspan="3">
+               <widget class="QPlainTextEdit" name="txtPackageDescription"/>
+              </item>
+              <item row="3" column="0" colspan="2">
+               <widget class="QCheckBox" name="chkPackageActive">
+                <property name="text">
+             <string>Đang kích hoạt</string>
+                </property>
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutPackageActions">
+              <item>
+               <widget class="QPushButton" name="btnSavePackage">
+                <property name="text">
+           <string>Lưu gói dịch vụ</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnNewPackage">
+                <property name="text">
+           <string>Tạo mới</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnDeletePackage">
+                <property name="text">
+           <string>Xóa</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacerPackage">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="tblPackages"/>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabCustomers">
+       <attribute name="title">
+        <string>Khách hàng</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutCustomers">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutCustomerFilters">
+          <item>
+           <widget class="QLineEdit" name="txtCustomerSearch">
+            <property name="placeholderText">
+           <string>Tìm theo mã, tên, công ty hoặc số điện thoại...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cboCustomerStatusFilter"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCustomerSearch">
+            <property name="text">
+           <string>Tìm kiếm</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCustomerClearFilters">
+            <property name="text">
+           <string>Bộ lọc</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QSplitter" name="splitterCustomers">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <widget class="QGroupBox" name="groupCustomerForm">
+           <property name="title">
+           <string>Thông tin khách hàng</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutCustomerForm">
+            <item>
+             <layout class="QFormLayout" name="formLayoutCustomer">
+              <item row="0" column="0">
+               <widget class="QLabel" name="labelCustomerCode">
+                <property name="text">
+             <string>Mã khách hàng</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="txtCustomerCode"/>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="labelCustomerName">
+                <property name="text">
+             <string>Tên khách hàng</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="txtCustomerName"/>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="labelCustomerCompany">
+                <property name="text">
+             <string>Doanh nghiệp</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="txtCustomerCompany"/>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="labelCustomerPhone">
+                <property name="text">
+             <string>Điện thoại</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QLineEdit" name="txtCustomerPhone"/>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="labelCustomerEmail">
+                <property name="text">
+                 <string>Email</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="QLineEdit" name="txtCustomerEmail"/>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="labelCustomerAddress">
+                <property name="text">
+             <string>Địa chỉ</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="QLineEdit" name="txtCustomerAddress"/>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="labelCustomerStatus">
+                <property name="text">
+             <string>Trạng thái</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="QComboBox" name="cboCustomerStatus"/>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="labelCustomerNote">
+                <property name="text">
+             <string>Ghi chú</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="QPlainTextEdit" name="txtCustomerNote"/>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutCustomerActions">
+              <item>
+               <widget class="QPushButton" name="btnSaveCustomer">
+                <property name="text">
+           <string>Lưu khách hàng</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnNewCustomer">
+                <property name="text">
+           <string>Tạo mới</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnDeleteCustomer">
+                <property name="text">
+           <string>Xóa</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QGroupBox" name="groupCustomerTable">
+           <property name="title">
+           <string>Danh sách khách hàng</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutCustomerTable">
+            <item>
+             <widget class="QTableWidget" name="tblCustomers"/>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabCampaigns">
+       <attribute name="title">
+        <string>Chiến dịch</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutCampaigns">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutCampaignFilters">
+          <item>
+           <widget class="QLineEdit" name="txtCampaignSearch">
+            <property name="placeholderText">
+           <string>Tìm theo mã, tên chiến dịch, tên khách hàng...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cboCampaignStatusFilter"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCampaignSearch">
+            <property name="text">
+           <string>Tìm kiếm</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCampaignClearFilters">
+            <property name="text">
+           <string>Bộ lọc</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QSplitter" name="splitterCampaigns">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <widget class="QGroupBox" name="groupCampaignForm">
+           <property name="title">
+           <string>Thông tin chiến dịch</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutCampaignForm">
+            <item>
+             <layout class="QFormLayout" name="formLayoutCampaign">
+              <item row="0" column="0">
+               <widget class="QLabel" name="labelCampaignCode">
+                <property name="text">
+             <string>Mã chiến dịch</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="txtCampaignCode"/>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="labelCampaignCustomer">
+                <property name="text">
+             <string>Khách hàng</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QComboBox" name="cboCampaignCustomer"/>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="labelCampaignPackage">
+                <property name="text">
+             <string>Gói dịch vụ</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QComboBox" name="cboCampaignPackage"/>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="labelCampaignName">
+                <property name="text">
+             <string>Tên chiến dịch</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QLineEdit" name="txtCampaignName"/>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="labelCampaignPlatform">
+                <property name="text">
+             <string>Nền tảng</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="QComboBox" name="cboCampaignPlatform"/>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="labelCampaignObjective">
+                <property name="text">
+             <string>Mục tiêu</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="QLineEdit" name="txtCampaignObjective"/>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="labelCampaignBudget">
+                <property name="text">
+             <string>Ngân sách (VNĐ)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="QDoubleSpinBox" name="spnCampaignBudget">
+                <property name="maximum">
+                 <double>9999999999.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="labelCampaignSpent">
+                <property name="text">
+             <string>Đã chi (VNĐ)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="QDoubleSpinBox" name="spnCampaignSpent">
+                <property name="maximum">
+                 <double>9999999999.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="labelCampaignStatus">
+                <property name="text">
+             <string>Trạng thái</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <widget class="QComboBox" name="cboCampaignStatus"/>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="labelCampaignStart">
+                <property name="text">
+             <string>Bắt đầu</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <widget class="QDateEdit" name="dateCampaignStart">
+                <property name="calendarPopup">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="0">
+               <widget class="QLabel" name="labelCampaignEnd">
+                <property name="text">
+             <string>Kết thúc</string>
+                </property>
+               </widget>
+              </item>
+              <item row="10" column="1">
+               <widget class="QDateEdit" name="dateCampaignEnd">
+                <property name="calendarPopup">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="0">
+               <widget class="QLabel" name="labelCampaignManager">
+                <property name="text">
+             <string>Phụ trách</string>
+                </property>
+               </widget>
+              </item>
+              <item row="11" column="1">
+               <widget class="QLineEdit" name="txtCampaignManager"/>
+              </item>
+              <item row="12" column="0">
+               <widget class="QLabel" name="labelCampaignNote">
+                <property name="text">
+             <string>Ghi chú</string>
+                </property>
+               </widget>
+              </item>
+              <item row="12" column="1">
+               <widget class="QPlainTextEdit" name="txtCampaignNote"/>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutCampaignActions">
+              <item>
+               <widget class="QPushButton" name="btnSaveCampaign">
+                <property name="text">
+           <string>Lưu chiến dịch</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnNewCampaign">
+                <property name="text">
+           <string>Tạo mới</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnDeleteCampaign">
+                <property name="text">
+           <string>Xóa</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QGroupBox" name="groupCampaignTable">
+           <property name="title">
+           <string>Danh sách chiến dịch</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutCampaignTable">
+            <item>
+             <widget class="QTableWidget" name="tblCampaigns"/>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabFinance">
+       <attribute name="title">
+        <string>Tài chính và thanh toán</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutFinance">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutFinanceFilters">
+          <item>
+           <widget class="QLineEdit" name="txtFinanceSearch">
+            <property name="placeholderText">
+           <string>Tìm theo mã giao dịch, danh mục, khách hàng, chiến dịch...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cboFinanceTypeFilter"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnFinanceSearch">
+            <property name="text">
+           <string>Tìm kiếm</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnFinanceClearFilters">
+            <property name="text">
+           <string>Bộ lọc</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QSplitter" name="splitterFinance">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <widget class="QGroupBox" name="groupFinanceForm">
+           <property name="title">
+           <string>Thông tin giao dịch</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutFinanceForm">
+            <item>
+             <layout class="QFormLayout" name="formLayoutFinance">
+              <item row="0" column="0">
+               <widget class="QLabel" name="labelTransactionCode">
+                <property name="text">
+             <string>Mã giao dịch</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="txtTransactionCode"/>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="labelTransactionCustomer">
+                <property name="text">
+             <string>Khách hàng</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QComboBox" name="cboTransactionCustomer"/>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="labelTransactionCampaign">
+                <property name="text">
+             <string>Chiến dịch</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QComboBox" name="cboTransactionCampaign"/>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="labelTransactionDate">
+                <property name="text">
+             <string>Ngày giao dịch</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QDateEdit" name="dateTransactionDate">
+                <property name="calendarPopup">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="labelTransactionType">
+                <property name="text">
+             <string>Loại</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="QComboBox" name="cboTransactionType"/>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="labelTransactionCategory">
+                <property name="text">
+             <string>Danh mục</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="QLineEdit" name="txtTransactionCategory"/>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="labelTransactionAmount">
+                <property name="text">
+             <string>Số tiền (VNĐ)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="QDoubleSpinBox" name="spnTransactionAmount">
+                <property name="maximum">
+                 <double>9999999999.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="0">
+               <widget class="QLabel" name="labelPaymentMethod">
+                <property name="text">
+             <string>Phương thức</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="QComboBox" name="cboPaymentMethod"/>
+              </item>
+              <item row="8" column="0">
+               <widget class="QLabel" name="labelPaymentStatus">
+                <property name="text">
+             <string>Thanh toán</string>
+                </property>
+               </widget>
+              </item>
+              <item row="8" column="1">
+               <widget class="QComboBox" name="cboPaymentStatus"/>
+              </item>
+              <item row="9" column="0">
+               <widget class="QLabel" name="labelTransactionNote">
+                <property name="text">
+             <string>Ghi chú</string>
+                </property>
+               </widget>
+              </item>
+              <item row="9" column="1">
+               <widget class="QPlainTextEdit" name="txtTransactionNote"/>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutFinanceActions">
+              <item>
+               <widget class="QPushButton" name="btnSaveTransaction">
+                <property name="text">
+           <string>Lưu giao dịch</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnNewTransaction">
+                <property name="text">
+           <string>Tạo mới</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnDeleteTransaction">
+                <property name="text">
+           <string>Xóa</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QGroupBox" name="groupFinanceTable">
+           <property name="title">
+           <string>Danh sách giao dịch</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutFinanceTable">
+            <item>
+             <widget class="QTableWidget" name="tblTransactions"/>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabReports">
+       <attribute name="title">
+        <string>Báo cáo và thống kê</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutReports">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutReportFilters">
+          <item>
+           <widget class="QLabel" name="labelReportMonth">
+            <property name="text">
+           <string>Tháng</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="spnReportMonth">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>12</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelReportYear">
+            <property name="text">
+           <string>Năm</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="spnReportYear">
+            <property name="minimum">
+             <number>2020</number>
+            </property>
+            <property name="maximum">
+             <number>2100</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnLoadReport">
+            <property name="text">
+           <string>Tải báo cáo</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnExportReport">
+            <property name="text">
+           <string>Xuất Excel</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacerReport">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QSplitter" name="splitterReports">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <widget class="QGroupBox" name="groupReportCampaigns">
+           <property name="title">
+           <string>Hiệu quả chiến dịch theo tháng</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayoutReportCampaigns">
+            <item>
+             <widget class="QTableWidget" name="tblReport"/>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QSplitter" name="splitterReportRight">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <widget class="QGroupBox" name="groupReportSummary">
+            <property name="title">
+           <string>Thống kê tổng hợp</string>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayoutReportSummary">
+             <item>
+              <widget class="QLabel" name="lblReportSummary">
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="text">
+           <string>Chọn tháng và năm để xem báo cáo tổng hợp.</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QWidget" name="reportChartContainer" native="true"/>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QGroupBox" name="groupReportTransactions">
+            <property name="title">
+           <string>Giao dịch trong kỳ</string>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayoutReportTransactions">
+             <item>
+              <widget class="QTableWidget" name="tblReportTransactions"/>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
