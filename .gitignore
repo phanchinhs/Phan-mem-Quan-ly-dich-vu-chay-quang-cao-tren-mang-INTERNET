@@ -1,5 +1,8 @@
 .venv/
+.idea/
 __pycache__/
 *.pyc
 data/*.db
 exports/*.xlsx
+exports/*.png
+trash/
