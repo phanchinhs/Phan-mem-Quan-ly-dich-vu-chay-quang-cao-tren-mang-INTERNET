@@ -1,101 +1,158 @@
-# 📊 ADS Manager — Phần mềm Quản lý Dịch vụ Chạy Quảng cáo trên Internet
+# 📊 ADS Manager — Phần mềm Quản lý Dịch vụ Quảng cáo Đa nền tảng & Ví Nội bộ
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PyQt6](https://img.shields.io/badge/PyQt6-Desktop%20UI-41CD52?style=for-the-badge&logo=qt&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Charts-11557c?style=for-the-badge)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Analytics-11557c?style=for-the-badge)
+![Excel](https://img.shields.io/badge/OpenPyXL-Excel%20Export-217346?style=for-the-badge)
 
-Ứng dụng Desktop hỗ trợ quản lý toàn diện dịch vụ chạy quảng cáo đa nền tảng (**Facebook, Google, TikTok, Instagram, YouTube, Zalo, LinkedIn**), được xây dựng bằng **PyQt6** kết hợp cơ sở dữ liệu **SQLite**, trực quan hóa dữ liệu với **Matplotlib** và xuất báo cáo Excel qua **Pandas & OpenPyXL**.
-
----
-
-## ✨ Tính năng chính
-
-### 1. 👥 Quản lý Khách hàng & Ví nội bộ
-- Thêm mới, cập nhật, xóa và tìm kiếm hồ sơ khách hàng nhanh chóng.
-- Theo dõi số dư ví nội bộ, tổng ngân sách đã chi tiêu, số lượng chiến dịch và lịch sử hợp đồng của từng khách hàng.
-
-### 2. 📦 Quản lý Gói Dịch vụ Quảng cáo
-- Thiết lập danh mục gói dịch vụ đa kênh (*Gói cơ bản, Gói chuyên nghiệp, Gói tăng trưởng đa kênh...*).
-- Cấu hình chi tiết nền tảng, tỷ lệ phí quản lý (%), hạn mức ngân sách tối đa, thời lượng chạy và cam kết KPI.
-
-### 3. 🚀 Quản lý Chiến dịch & Quy trình Vận hành (Workflow)
-- Theo dõi chiến dịch theo 5 bước quy trình trực quan: **Tiếp nhận ➔ Lên chiến dịch ➔ Đang chạy ➔ Cảnh báo ➔ Nghiệm thu**.
-- Giám sát các chỉ số hiệu suất quảng cáo theo thời gian thực: **CTR, ROI, CPC, lượt hiển thị (Impressions), lượt nhấp (Clicks) và chuyển đổi (Conversions)**.
-- Tự động cảnh báo khi hiệu suất hoặc ngân sách vượt ngưỡng an toàn.
-
-### 4. 💰 Quản lý Tài chính & Thanh toán
-- Ghi nhận và đối soát các giao dịch thu/chi, nạp tiền ví nội bộ và thanh toán hợp đồng.
-- Quản lý phương thức thanh toán, trạng thái giao dịch và lịch sử dòng tiền minh bạch.
-
-### 5. 📈 Báo cáo Thống kê & Xuất dữ liệu
-- Biểu đồ trực quan phân bổ ngân sách và điểm số hiệu suất ngay trên giao diện chính (`Matplotlib`).
-- Tổng hợp báo cáo doanh thu, chi phí, lợi nhuận theo tháng và xuất file báo cáo chi tiết định dạng `.xlsx` (`pandas` + `openpyxl`).
-- Hỗ trợ cấu hình thông tin doanh nghiệp và sao lưu an toàn cơ sở dữ liệu SQLite.
+**ADS Manager** là phần mềm Desktop chuyển đổi số quy trình vận hành cho các Agency cung cấp dịch vụ quảng cáo trực tuyến đa kênh (**Facebook, Google, TikTok, Instagram, YouTube, Zalo, LinkedIn**). Hệ thống giải quyết bài toán quản lý tập trung **Ví nội bộ khách hàng (Internal Wallet)**, kiểm soát vòng đời hợp đồng – chiến dịch 5 bước, cảnh báo sớm vượt ngân sách/tụt KPI và tự động đối soát dòng tiền xuất báo cáo Excel (`.xlsx`).
 
 ---
 
-## 🗂️ Cấu trúc thư mục
+## 1. Giao diện thực tế (Screenshots)
 
-```text
-BaiTapLon/
-├── app/
-│   ├── core/
-│   │   └── database.py          # Quản lý kết nối SQLite, khởi tạo bảng & dữ liệu mẫu
-│   ├── services/
-│   │   └── ads_service.py       # Nghiệp vụ xử lý khách hàng, chiến dịch, tài chính
-│   ├── ui/
-│   │   ├── assets/              # Icon và logo giao diện
-│   │   ├── main_window.ui       # Thiết kế giao diện Qt Designer
-│   │   └── styles.qss           # Bảng mã định dạng giao diện (Qt Style Sheets)
-│   ├── utils/
-│   │   └── reporting.py         # Tiện ích định dạng tiền tệ & xuất báo cáo Excel
-│   └── main_window.py           # Cửa sổ chính và điều khiển sự kiện giao diện
-├── data/
-│   └── ads_service.db           # Cơ sở dữ liệu SQLite (tự động khởi tạo khi chạy)
-├── exports/                     # Thư mục lưu trữ các file báo cáo Excel xuất ra
-├── main.py                      # Điểm khởi chạy ứng dụng (Entry point)
-├── requirements.txt             # Danh sách các thư viện Python cần thiết
-└── README.md                    # Tài liệu hướng dẫn sử dụng dự án
+### 📈 Tổng quan Hồ sơ Khách hàng, Tiến độ Chi tiêu & Biểu đồ Phân bổ Ngân sách
+![Tổng quan ADS Manager](docs/screenshots/01_dashboard_overview.png)
+
+### 💰 Quản lý Ví Nội bộ Khách hàng (Nạp tiền, Khấu trừ, Đối soát giao dịch & Xuất Excel)
+![Quản lý Ví nội bộ và Báo cáo](docs/screenshots/03_internal_wallet_reports.png)
+
+### 🚀 Quản lý Hợp đồng Dịch vụ & Theo dõi Chỉ số Chiến dịch Đa kênh
+![Quản lý Hợp đồng và Chiến dịch](docs/screenshots/02_campaigns_contracts.png)
+
+---
+
+## 2. Kiến trúc hệ thống & Thiết kế CSDL
+
+### 2.1. Kiến trúc phân tầng (Layered Architecture)
+
+```mermaid
+flowchart LR
+    UI["Presentation Layer\nPyQt6 MainWindow + QSS\nMatplotlib FigureCanvasQTAgg"]
+    Svc["Service Layer\nAdsManagementService\n(Ví nội bộ, Quy trình 5 bước, Cảnh báo KPI)"]
+    Rep["Reporting Utility\nPandas + OpenPyXL\n(Xuất đối soát tài chính .xlsx)"]
+    Core["Data Access Layer\nDatabaseManager\n(Context-managed SQLite Transactions)"]
+    DB[("SQLite3 Database\ndata/ads_service.db")]
+
+    UI --> Svc
+    UI --> Rep
+    Svc --> Core --> DB
+    Rep --> Svc
+```
+
+### 2.2. Quy trình vận hành chiến dịch 5 bước (Campaign Workflow)
+
+```mermaid
+stateDiagram-v2
+    [*] --> TiepNhan : Đăng ký gói dịch vụ & Kiểm tra số dư Ví nội bộ
+    TiepNhan --> LenChienDich : Khấu trừ ngân sách & Thiết lập mục tiêu KPI
+    LenChienDich --> DangChay : Phân bổ đa kênh (Google, Facebook, TikTok...)
+    DangChay --> CanhBao : CTR thấp dưới ngưỡng cam kết / Ngân sách < 15%
+    CanhBao --> DangChay : Nạp thêm ví / Tối ưu lại phân bổ kênh
+    DangChay --> NghiemThu : Hoàn tất thời lượng & Đối soát báo cáo tháng
+```
+
+### 2.3. Sơ đồ thực thể liên kết (ERD)
+
+```mermaid
+erDiagram
+    CUSTOMERS ||--o{ CONTRACTS : signs
+    SERVICE_PACKAGES ||--o{ CONTRACTS : defines
+    CONTRACTS ||--o{ CAMPAIGNS : runs
+    CUSTOMERS ||--o{ TRANSACTIONS : executes
+
+    CUSTOMERS {
+        integer id PK
+        text code UK
+        text name
+        text company
+        text tier "Đồng / Bạc / Vàng"
+        real internal_balance "Số dư Ví nội bộ (VNĐ)"
+    }
+    SERVICE_PACKAGES {
+        integer id PK
+        text name
+        text channels
+        real management_fee_percent
+        real max_budget
+        text kpi_commitment
+    }
+    CONTRACTS {
+        integer id PK
+        integer customer_id FK
+        integer package_id FK
+        real total_budget
+        date start_date
+        date end_date
+        text status
+    }
+    CAMPAIGNS {
+        integer id PK
+        integer contract_id FK
+        text platform
+        text workflow_step "5 bước vận hành"
+        real budget
+        real spent
+        real ctr
+        real roi
+        integer conversions
+        text alert_reason
+    }
+    TRANSACTIONS {
+        integer id PK
+        integer customer_id FK
+        text tx_code UK
+        text tx_type "Nạp ví / Thu / Chi / Rút"
+        real amount
+        text payment_method
+        date tx_date
+    }
 ```
 
 ---
 
-## ⚙️ Cài đặt & Khởi chạy
+## 3. Tính năng trọng tâm
 
-### 1. Yêu cầu hệ thống
-- **Python**: Phiên bản `3.10` trở lên.
-- **Hệ điều hành**: Windows / macOS / Linux.
+1. **Quản lý Khách hàng & Ví nội bộ (`Internal Wallet`):**
+   - Phân hạng khách hàng tự động, nạp tiền vào ví nội bộ, theo dõi số dư khả dụng, chi tiêu tích lũy và lịch sử dòng tiền minh bạch theo mã giao dịch.
+2. **Quản lý Gói Dịch vụ & Hợp đồng:**
+   - Cấu hình linh hoạt tỷ lệ phí quản lý (`%`), trần ngân sách tối đa, thời lượng chạy và điều khoản cam kết KPI cho từng gói (*Cơ bản, Chuyên nghiệp, Tăng trưởng đa kênh*).
+3. **Giám sát Chiến dịch Thời gian thực & Cảnh báo Tự động:**
+   - Theo dõi trực tiếp **CTR, ROI, CPC, Impressions, Clicks, Conversions** và tự động chuyển trạng thái sang **Cảnh báo** khi hiệu suất thấp hơn cam kết hoặc sắp cạn ngân sách.
+4. **Trực quan hóa & Xuất báo cáo Đối soát Excel:**
+   - Nhúng trực tiếp biểu đồ tròn phân bổ ngân sách và biểu đồ cột điểm hiệu quả (`Matplotlib`) trên giao diện PyQt6; xuất báo cáo doanh thu – chi phí – lợi nhuận hàng tháng ra file `.xlsx` chuẩn định dạng kế toán.
 
-### 2. Cài đặt thư viện
-Tạo môi trường ảo (khuyến nghị) và cài đặt các gói phụ thuộc từ `requirements.txt`:
+---
+
+## 4. Cấu trúc thư mục
+
+```text
+Phan-mem-Quan-ly-dich-vu-chay-quang-cao-tren-mang-INTERNET/
+├── app/
+│   ├── core/database.py           # Quản lý kết nối SQLite, migration cột & dữ liệu mẫu
+│   ├── services/ads_service.py    # Nghiệp vụ Ví nội bộ, Hợp đồng, Chiến dịch & Cảnh báo KPI
+│   ├── ui/                        # Thiết kế Qt Designer (.ui), bảng mã màu QSS & logo
+│   ├── utils/reporting.py         # Định dạng tiền tệ & xuất báo cáo đối soát Excel (.xlsx)
+│   └── main_window.py             # Điều khiển giao diện chính & biểu đồ Matplotlib
+├── docs/screenshots/              # Ảnh chụp màn hình thực tế của phần mềm
+├── exports/                       # Thư mục lưu trữ báo cáo Excel xuất ra
+├── main.py                        # Điểm khởi chạy ứng dụng (Entry point)
+└── requirements.txt               # Danh sách thư viện Python cần thiết
+```
+
+---
+
+## 5. Cài đặt & Khởi chạy
 
 ```powershell
-# Tạo và kích hoạt môi trường ảo (Windows PowerShell)
+# 1. Tạo và kích hoạt môi trường ảo
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# Cài đặt thư viện
+# 2. Cài đặt thư viện phụ thuộc
 pip install -r requirements.txt
-```
 
-### 3. Chạy ứng dụng
-
-```powershell
+# 3. Khởi chạy phần mềm (tự động khởi tạo SQLite mẫu tại data/ads_service.db)
 python main.py
 ```
-*(Hoặc chạy trực tiếp bằng môi trường ảo: `.venv\Scripts\python.exe main.py`)*
-
-> **Lưu ý:** Trong lần chạy đầu tiên, hệ thống sẽ tự động khởi tạo cơ sở dữ liệu mẫu tại `data/ads_service.db` và thư mục xuất báo cáo `exports/`.
-
----
-
-## 🛠️ Công nghệ sử dụng
-
-| Thành phần | Công nghệ / Thư viện |
-| :--- | :--- |
-| **Ngôn ngữ lập trình** | Python 3 |
-| **Giao diện người dùng (GUI)** | PyQt6, Qt Designer, QSS (Qt Style Sheets) |
-| **Cơ sở dữ liệu** | SQLite3 |
-| **Biểu đồ & Trực quan hóa** | Matplotlib (`FigureCanvasQTAgg`) |
-| **Xử lý dữ liệu & Xuất Excel** | Pandas, OpenPyXL |
